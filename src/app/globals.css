@@ -6,8 +6,15 @@
   --paper-ink: #111111;
   --paper-link: #1155cc;
   --paper-publication-link: #4f81bd;
-  --toolbar-bg: rgba(255, 255, 255, 0.92);
+  --toolbar-bg: rgba(255, 255, 255, 0.94);
   --toolbar-border: #d8dee6;
+  --target-size: 36px;
+}
+
+@media (pointer: coarse) {
+  :root {
+    --target-size: 44px;
+  }
 }
 
 *,
@@ -19,16 +26,25 @@
 html {
   background-color: var(--desk-bg);
   color: var(--paper-ink);
+  scroll-padding-top: calc(4.5rem + env(safe-area-inset-top, 0px));
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
   margin: 0;
   min-height: 100vh;
+  min-height: 100dvh;
   background-color: var(--desk-bg);
   font-family: Arial, Helvetica, sans-serif;
   color: var(--paper-ink);
+  overflow-wrap: break-word;
+}
+
+/* Long URLs and identifiers wrap cleanly inside narrow containers */
+:where(a, code) {
+  overflow-wrap: anywhere;
 }
 
 /* Accessible visually-hidden utility (opts out on :focus-within/:active for skip links) */
@@ -46,8 +62,8 @@ body {
 
 .skip-link:focus-visible {
   position: fixed;
-  top: 12px;
-  left: 12px;
+  top: max(12px, env(safe-area-inset-top, 0px));
+  left: max(12px, env(safe-area-inset-left, 0px));
   z-index: 100;
   padding: 10px 16px;
   border-radius: 6px;
@@ -72,9 +88,13 @@ body {
   position: sticky;
   top: 0;
   z-index: 40;
+  container: toolbar / inline-size;
   background-color: var(--toolbar-bg);
   border-bottom: 1px solid var(--toolbar-border);
   backdrop-filter: blur(10px);
+  padding-top: env(safe-area-inset-top, 0px);
+  padding-left: env(safe-area-inset-left, 0px);
+  padding-right: env(safe-area-inset-right, 0px);
 }
 
 .toolbar-inner {
@@ -92,6 +112,7 @@ body {
   display: flex;
   align-items: baseline;
   gap: 8px;
+  min-inline-size: 0;
 }
 
 .toolbar-title {
@@ -118,14 +139,15 @@ body {
   align-items: center;
   justify-content: center;
   gap: 6px;
-  min-block-size: 36px;
-  min-inline-size: 36px;
-  padding: 0 12px;
+  min-block-size: var(--target-size);
+  min-inline-size: var(--target-size);
+  padding: 6px 12px;
   border-radius: 6px;
   font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
   font-size: 13px;
   font-weight: 500;
-  line-height: 1;
+  line-height: 1.1;
+  white-space: nowrap;
   text-decoration: none;
   cursor: pointer;
   transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
@@ -153,19 +175,56 @@ body {
   border-color: #27272a;
 }
 
-@media (pointer: coarse) {
+/* Container-driven toolbar adaptation for tablets & phones */
+@container toolbar (max-width: 640px) {
+  .toolbar-inner {
+    padding: 8px 12px;
+    gap: 8px;
+  }
+
+  .toolbar-subtitle {
+    display: none;
+  }
+
+  .toolbar-actions {
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 6px;
+  }
+
   .toolbar-btn {
-    min-block-size: 42px;
-    padding: 0 14px;
+    width: 100%;
+    padding: 6px 8px;
+    font-size: 12.5px;
+  }
+
+  .toolbar-label-extra {
+    position: absolute;
+    clip-path: inset(50%);
+    overflow: hidden;
+    width: 1px;
+    height: 1px;
+    white-space: nowrap;
+  }
+}
+
+@container toolbar (max-width: 460px) {
+  .toolbar-brand {
+    display: none;
   }
 }
 
 /* ==================== DESK CANVAS & A4 SHEETS ==================== */
 .resume-viewport {
-  padding: 24px 12px 48px;
+  padding-top: 24px;
+  padding-bottom: max(48px, env(safe-area-inset-bottom, 0px));
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
 }
 
 .resume-stack {
+  container: resume-stack / inline-size;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -199,6 +258,7 @@ body {
   line-height: 1.18;
   letter-spacing: 0.01em;
   color: var(--paper-ink);
+  text-wrap: balance;
 }
 
 .resume-headline {
@@ -207,6 +267,7 @@ body {
   font-weight: 700;
   line-height: 1.42;
   color: var(--paper-ink);
+  text-wrap: balance;
 }
 
 .resume-contact {
@@ -262,6 +323,7 @@ body {
   line-height: 1.25;
   text-transform: uppercase;
   color: var(--paper-ink);
+  text-wrap: balance;
 }
 
 .resume-paragraph {
@@ -270,6 +332,7 @@ body {
   font-weight: 400;
   line-height: 1.32;
   color: var(--paper-ink);
+  text-wrap: pretty;
 }
 
 .resume-entry {
@@ -311,6 +374,7 @@ body {
   font-weight: 400;
   line-height: 1.32;
   color: var(--paper-ink);
+  text-wrap: pretty;
 }
 
 .resume-bullet-item::marker {
@@ -329,6 +393,7 @@ body {
   font-weight: 700;
   line-height: 1.32;
   color: var(--paper-ink);
+  text-wrap: balance;
 }
 
 .resume-publication-meta {
@@ -348,31 +413,145 @@ body {
   text-decoration: underline;
 }
 
-/* ==================== RESPONSIVE MOBILE REFINEMENTS ==================== */
-@media screen and (max-width: 720px) {
-  .resume-viewport {
-    padding: 12px 8px 32px;
-  }
-
-  .resume-stack {
-    gap: 16px;
-  }
-
+/* ==================== CONTAINER-DRIVEN TABLET & MOBILE ADAPTATION ==================== */
+/* Portrait tablets & foldables (container < 794px) */
+@container resume-stack (max-width: 793px) {
   .resume-page {
     min-height: auto;
-    padding: 24px 18px;
+    padding: clamp(22px, 5.5cqi, 49px) clamp(16px, 7cqi, 64px);
+    border-radius: 6px;
   }
 
   .resume-name {
-    font-size: 22px;
+    font-size: clamp(1.25rem, 0.9rem + 2.2cqi, 1.667rem);
   }
 
   .resume-bullet-list {
-    padding-left: 16px;
+    padding-left: clamp(16px, 3cqi, 26px);
   }
 
   .resume-bullet-item {
-    padding-left: 6px;
+    padding-left: clamp(6px, 2.5cqi, 22px);
+  }
+}
+
+/* Phones (container < 600px): comfortable reading scale & clean header wrapping */
+@container resume-stack (max-width: 600px) {
+  .resume-page {
+    padding: 20px 16px;
+  }
+
+  .resume-header {
+    margin-bottom: 14px;
+  }
+
+  .resume-headline {
+    font-size: 13px;
+    margin-bottom: 6px;
+  }
+
+  .resume-contact,
+  .resume-links {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    align-items: center;
+    gap: 2px 12px;
+    font-size: 12.5px;
+    line-height: 1.5;
+  }
+
+  .resume-contact {
+    margin-bottom: 6px;
+  }
+
+  .resume-sep {
+    display: none;
+  }
+
+  .resume-section {
+    margin-top: 16px;
+  }
+
+  .resume-section-heading {
+    font-size: 13.5px;
+    margin-bottom: 7px;
+    padding-bottom: 3px;
+  }
+
+  .resume-paragraph,
+  .resume-entry-heading,
+  .resume-bullet-item,
+  .resume-publication-title,
+  .resume-publication-meta {
+    font-size: 13px;
+    line-height: 1.45;
+  }
+
+  .resume-entry {
+    margin-bottom: 10px;
+  }
+
+  .resume-entry-heading {
+    margin-bottom: 4px;
+  }
+
+  .resume-bullet-item {
+    margin-bottom: 5px;
+  }
+}
+
+/* Ultra-compact phones (<= 380px) */
+@container resume-stack (max-width: 380px) {
+  .resume-page {
+    padding: 16px 12px;
+  }
+
+  .resume-headline {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2px 10px;
+  }
+
+  .resume-headline-sep {
+    display: none;
+  }
+
+  .resume-contact,
+  .resume-links {
+    gap: 2px 10px;
+    font-size: 12px;
+  }
+
+  .resume-paragraph,
+  .resume-entry-heading,
+  .resume-bullet-item,
+  .resume-publication-title,
+  .resume-publication-meta {
+    font-size: 12.5px;
+  }
+}
+
+/* Viewport-level spacing tweaks for small screens */
+@media screen and (max-width: 640px) {
+  .resume-viewport {
+    padding-top: 12px;
+    padding-bottom: max(28px, env(safe-area-inset-bottom, 0px));
+    padding-left: max(8px, env(safe-area-inset-left, 0px));
+    padding-right: max(8px, env(safe-area-inset-right, 0px));
+  }
+
+  .resume-stack {
+    gap: 12px;
+  }
+}
+
+/* Large / ultrawide screens */
+@media screen and (min-width: 1280px) {
+  .resume-viewport {
+    padding-top: 32px;
+    padding-bottom: 64px;
   }
 }
 
@@ -386,6 +565,7 @@ body {
   html,
   body {
     width: 210mm;
+    min-height: auto !important;
     background: #ffffff !important;
     margin: 0 !important;
     padding: 0 !important;
@@ -399,6 +579,7 @@ body {
   }
 
   .resume-stack {
+    container-type: normal !important;
     display: block !important;
     gap: 0 !important;
   }
@@ -411,6 +592,7 @@ body {
     margin: 0 !important;
     padding: 13mm 17mm 11.5mm !important;
     border: none !important;
+    border-radius: 0 !important;
     box-shadow: none !important;
     overflow: hidden;
   }
@@ -420,12 +602,78 @@ body {
     page-break-after: always;
   }
 
+  .resume-header {
+    margin-bottom: 10px !important;
+  }
+
+  .resume-name {
+    font-size: 26.67px !important;
+    line-height: 1.18 !important;
+  }
+
+  .resume-headline,
+  .resume-contact,
+  .resume-links {
+    display: block !important;
+    font-size: 12px !important;
+    line-height: 1.42 !important;
+  }
+
+  .resume-contact {
+    margin-bottom: 3px !important;
+  }
+
+  .resume-sep,
+  .resume-headline-sep {
+    display: inline !important;
+  }
+
+  .resume-section {
+    margin-top: 11px !important;
+  }
+
+  .resume-section-first {
+    margin-top: 0 !important;
+  }
+
+  .resume-section-heading {
+    font-size: 14px !important;
+    margin-bottom: 5px !important;
+    padding-bottom: 2px !important;
+  }
+
+  .resume-paragraph,
+  .resume-entry-heading,
+  .resume-bullet-item,
+  .resume-publication-title,
+  .resume-publication-meta {
+    font-size: 12px !important;
+    line-height: 1.32 !important;
+  }
+
+  .resume-entry {
+    margin-bottom: 4px !important;
+  }
+
+  .resume-entry:last-child {
+    margin-bottom: 0 !important;
+  }
+
+  .resume-entry-heading {
+    margin-bottom: 2px !important;
+  }
+
   .resume-bullet-list {
     padding-left: 26px !important;
   }
 
   .resume-bullet-item {
     padding-left: 22px !important;
+    margin-bottom: 3px !important;
+  }
+
+  .resume-bullet-item:last-child {
+    margin-bottom: 0 !important;
   }
 
   a {

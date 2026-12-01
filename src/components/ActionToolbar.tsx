@@ -47,11 +47,21 @@ export function ActionToolbar({
             className="toolbar-btn toolbar-btn-secondary"
           >
             {copied ? (
-              <Check className="h-4 w-4" aria-hidden="true" />
+              <Check className="h-4 w-4 shrink-0" aria-hidden="true" />
             ) : (
-              <Copy className="h-4 w-4" aria-hidden="true" />
+              <Copy className="h-4 w-4 shrink-0" aria-hidden="true" />
             )}
-            <span>{copied ? "Email Copied" : "Copy Email"}</span>
+            <span>
+              {copied ? (
+                <>
+                  <span className="toolbar-label-extra">Email </span>Copied
+                </>
+              ) : (
+                <>
+                  <span className="toolbar-label-extra">Copy </span>Email
+                </>
+              )}
+            </span>
           </button>
 
           <button
@@ -59,8 +69,10 @@ export function ActionToolbar({
             onClick={handlePrint}
             className="toolbar-btn toolbar-btn-secondary"
           >
-            <Printer className="h-4 w-4" aria-hidden="true" />
-            <span>Print / Save PDF</span>
+            <Printer className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>
+              Print<span className="toolbar-label-extra"> / Save PDF</span>
+            </span>
           </button>
 
           <a
@@ -68,8 +80,10 @@ export function ActionToolbar({
             download={pdfDownloadName}
             className="toolbar-btn toolbar-btn-primary"
           >
-            <Download className="h-4 w-4" aria-hidden="true" />
-            <span>Download PDF</span>
+            <Download className="h-4 w-4 shrink-0" aria-hidden="true" />
+            <span>
+              <span className="toolbar-label-extra">Download </span>PDF
+            </span>
           </a>
         </nav>
       </div>

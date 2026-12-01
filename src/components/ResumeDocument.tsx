@@ -16,14 +16,32 @@ export function ResumeDocument({ data }: ResumeDocumentProps) {
           <h1 id="resume-content" tabIndex={-1} className="resume-name">
             {data.name}
           </h1>
-          <p className="resume-headline">{data.headline}</p>
+          <p className="resume-headline">
+            {data.headline.split(" | ").map((part, index) => (
+              <Fragment key={part}>
+                {index > 0 && (
+                  <span className="resume-headline-sep" aria-hidden="true">
+                    {" "}
+                    |{" "}
+                  </span>
+                )}
+                <span>{part}</span>
+              </Fragment>
+            ))}
+          </p>
           <p className="resume-contact">
             <span>{data.location}</span>
-            <span aria-hidden="true"> | </span>
+            <span className="resume-sep" aria-hidden="true">
+              {" "}
+              |{" "}
+            </span>
             <a href={data.phoneHref} className="resume-contact-link">
               {data.phone}
             </a>
-            <span aria-hidden="true"> | </span>
+            <span className="resume-sep" aria-hidden="true">
+              {" "}
+              |{" "}
+            </span>
             <a href={`mailto:${data.email}`} className="resume-contact-link">
               {data.email}
             </a>
@@ -31,7 +49,12 @@ export function ResumeDocument({ data }: ResumeDocumentProps) {
           <p className="resume-links">
             {data.links.map((link, index) => (
               <Fragment key={link.href}>
-                {index > 0 && <span aria-hidden="true"> | </span>}
+                {index > 0 && (
+                  <span className="resume-sep" aria-hidden="true">
+                    {" "}
+                    |{" "}
+                  </span>
+                )}
                 <a
                   href={link.href}
                   target="_blank"
