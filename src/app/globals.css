@@ -1,0 +1,443 @@
+@import "tailwindcss";
+
+:root {
+  --desk-bg: #eef2f6;
+  --paper-bg: #ffffff;
+  --paper-ink: #111111;
+  --paper-link: #1155cc;
+  --paper-publication-link: #4f81bd;
+  --toolbar-bg: rgba(255, 255, 255, 0.92);
+  --toolbar-border: #d8dee6;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  background-color: var(--desk-bg);
+  color: var(--paper-ink);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  background-color: var(--desk-bg);
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--paper-ink);
+}
+
+/* Accessible visually-hidden utility (opts out on :focus-within/:active for skip links) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  padding: 10px 16px;
+  border-radius: 6px;
+  background-color: #111111;
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 600;
+  text-decoration: none;
+  outline: 3px solid #1155cc;
+  outline-offset: 2px;
+}
+
+/* High-contrast keyboard focus indicators */
+:where(a:any-link, button, [tabindex="-1"]):focus-visible {
+  outline: 2px solid #1155cc;
+  outline-offset: 2px;
+  border-radius: 2px;
+}
+
+/* ==================== FLOATING ACTION TOOLBAR ==================== */
+.toolbar {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background-color: var(--toolbar-bg);
+  border-bottom: 1px solid var(--toolbar-border);
+  backdrop-filter: blur(10px);
+}
+
+.toolbar-inner {
+  max-width: 826px;
+  margin: 0 auto;
+  padding: 10px 16px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.toolbar-brand {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.toolbar-title {
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: #111111;
+}
+
+.toolbar-subtitle {
+  font-size: 12px;
+  color: #4b5563;
+}
+
+.toolbar-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.toolbar-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  min-block-size: 36px;
+  min-inline-size: 36px;
+  padding: 0 12px;
+  border-radius: 6px;
+  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.toolbar-btn-secondary {
+  background-color: #ffffff;
+  color: #111111;
+  border: 1px solid #cbd5e1;
+}
+
+.toolbar-btn-secondary:hover {
+  background-color: #f8fafc;
+  border-color: #94a3b8;
+}
+
+.toolbar-btn-primary {
+  background-color: #111111;
+  color: #ffffff;
+  border: 1px solid #111111;
+}
+
+.toolbar-btn-primary:hover {
+  background-color: #27272a;
+  border-color: #27272a;
+}
+
+@media (pointer: coarse) {
+  .toolbar-btn {
+    min-block-size: 42px;
+    padding: 0 14px;
+  }
+}
+
+/* ==================== DESK CANVAS & A4 SHEETS ==================== */
+.resume-viewport {
+  padding: 24px 12px 48px;
+}
+
+.resume-stack {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 24px;
+}
+
+.resume-page {
+  width: 100%;
+  max-width: 794px;
+  min-height: 1123px;
+  background-color: var(--paper-bg);
+  color: var(--paper-ink);
+  font-family: Arial, Helvetica, sans-serif;
+  padding: 49px 64px 44px;
+  box-shadow:
+    0 1px 3px rgba(15, 23, 42, 0.08),
+    0 12px 32px rgba(15, 23, 42, 0.08);
+  border: 1px solid #e2e8f0;
+}
+
+/* ==================== EXACT PDF TYPOGRAPHY ==================== */
+.resume-header {
+  text-align: center;
+  margin-bottom: 10px;
+}
+
+.resume-name {
+  margin: 0 0 3px;
+  font-size: 26.67px;
+  font-weight: 700;
+  line-height: 1.18;
+  letter-spacing: 0.01em;
+  color: var(--paper-ink);
+}
+
+.resume-headline {
+  margin: 0 0 3px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.42;
+  color: var(--paper-ink);
+}
+
+.resume-contact {
+  margin: 0 0 3px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.42;
+  color: var(--paper-ink);
+}
+
+.resume-contact-link {
+  color: var(--paper-ink);
+  text-decoration: none;
+}
+
+.resume-contact-link:hover {
+  text-decoration: underline;
+}
+
+.resume-links {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.42;
+  color: var(--paper-ink);
+}
+
+.resume-primary-link {
+  color: var(--paper-link);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+
+.resume-primary-link:hover {
+  opacity: 0.85;
+}
+
+/* Sections */
+.resume-section {
+  margin-top: 11px;
+}
+
+.resume-section-first {
+  margin-top: 0;
+}
+
+.resume-section-heading {
+  margin: 0 0 5px;
+  padding-bottom: 2px;
+  border-bottom: 1px solid var(--paper-ink);
+  font-size: 14px;
+  font-weight: 700;
+  line-height: 1.25;
+  text-transform: uppercase;
+  color: var(--paper-ink);
+}
+
+.resume-paragraph {
+  margin: 0;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.32;
+  color: var(--paper-ink);
+}
+
+.resume-entry {
+  margin-bottom: 4px;
+}
+
+.resume-entry:last-child {
+  margin-bottom: 0;
+}
+
+.resume-entry-heading {
+  margin: 0 0 2px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.32;
+  color: var(--paper-ink);
+}
+
+.resume-bold {
+  font-weight: 700;
+}
+
+.resume-regular {
+  font-weight: 400;
+}
+
+/* Google Docs exact hanging bullet list (native list-item preserves linear PDF/ATS reading order) */
+.resume-bullet-list {
+  margin: 0;
+  padding-left: 26px;
+  list-style-type: disc;
+  list-style-position: outside;
+}
+
+.resume-bullet-item {
+  padding-left: 22px;
+  margin-bottom: 3px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.32;
+  color: var(--paper-ink);
+}
+
+.resume-bullet-item::marker {
+  font-size: 9px;
+  color: var(--paper-ink);
+}
+
+.resume-bullet-item:last-child {
+  margin-bottom: 0;
+}
+
+/* Research publication */
+.resume-publication-title {
+  margin: 0 0 3px;
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.32;
+  color: var(--paper-ink);
+}
+
+.resume-publication-meta {
+  margin: 0 0 3px;
+  font-size: 12px;
+  font-weight: 400;
+  line-height: 1.32;
+  color: var(--paper-ink);
+}
+
+.resume-publication-link {
+  color: var(--paper-publication-link);
+  text-decoration: none;
+}
+
+.resume-publication-link:hover {
+  text-decoration: underline;
+}
+
+/* ==================== RESPONSIVE MOBILE REFINEMENTS ==================== */
+@media screen and (max-width: 720px) {
+  .resume-viewport {
+    padding: 12px 8px 32px;
+  }
+
+  .resume-stack {
+    gap: 16px;
+  }
+
+  .resume-page {
+    min-height: auto;
+    padding: 24px 18px;
+  }
+
+  .resume-name {
+    font-size: 22px;
+  }
+
+  .resume-bullet-list {
+    padding-left: 16px;
+  }
+
+  .resume-bullet-item {
+    padding-left: 6px;
+  }
+}
+
+/* ==================== EXACT A4 PRINT STYLESHEET ==================== */
+@page {
+  size: A4 portrait;
+  margin: 0;
+}
+
+@media print {
+  html,
+  body {
+    width: 210mm;
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .resume-viewport {
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .resume-stack {
+    display: block !important;
+    gap: 0 !important;
+  }
+
+  .resume-page {
+    width: 210mm !important;
+    max-width: none !important;
+    min-height: 297mm !important;
+    height: 297mm !important;
+    margin: 0 !important;
+    padding: 13mm 17mm 11.5mm !important;
+    border: none !important;
+    box-shadow: none !important;
+    overflow: hidden;
+  }
+
+  .resume-page-first {
+    break-after: page;
+    page-break-after: always;
+  }
+
+  .resume-bullet-list {
+    padding-left: 26px !important;
+  }
+
+  .resume-bullet-item {
+    padding-left: 22px !important;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  .resume-primary-link {
+    text-decoration: underline !important;
+    color: #1155cc !important;
+  }
+
+  .resume-publication-link {
+    color: #4f81bd !important;
+  }
+}
